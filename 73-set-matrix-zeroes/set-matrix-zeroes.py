@@ -6,24 +6,14 @@ class Solution:
         r=len(matrix)
         c=len(matrix[0])
 
-        def zero_rows(i):
-            row=matrix[i]
-            for j in range(c):
-                if row[j]!=0:
-                    row[j]='*'
-        def zero_cols(j):
-            for i in range(r):
-                if matrix[i][j]!=0:
-                    matrix[i][j]='*'
-
+        zero_rows,zero_cols=set(),set()
         for i in range(r):
             for j in range(c):
                 if matrix[i][j]==0:
-                    zero_rows(i)
-                    zero_cols(j)
+                    zero_rows.add(i)
+                    zero_cols.add(j)
+
         for i in range(r):
             for j in range(c):
-                if matrix[i][j]=='*':
+                if i in zero_rows or j in zero_cols:
                     matrix[i][j]=0
-                    
-        
