@@ -1,12 +1,11 @@
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
-        hashMap={}
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        hashmap={}
         for i in range(len(nums)):
-            hintvalue=target-nums[i]
-            if hintvalue in hashMap:
-                return [i,hashMap[hintvalue]]
-            else:
-                hashMap[nums[i]]=i
-        
-
+            hint=target-nums[i]
+            if hint in hashmap:
+                return [i,hashmap[hint]]
+            elif nums[i] not in  hashmap:
+                hashmap[nums[i]]=i
+            
         
